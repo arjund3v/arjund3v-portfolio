@@ -9,7 +9,8 @@
       "company": "Evertz Microsystems",
       "start": "May 2026",
       "end": "Aug 2026",
-      "detail": ""
+      "detail": "",
+      "logo": "evertz.com"
     },
     {
       "role": "Software Developer",
@@ -32,14 +33,16 @@
       "school": "York University",
       "start": "2024",
       "end": "",
-      "detail": "3.9 GPA"
+      "detail": "3.9 GPA",
+      "logo": "yorku.ca"
     },
     {
       "program": "Computer Science Diploma",
       "school": "Seneca College",
       "start": "2022",
       "end": "2024",
-      "detail": "4.0 GPA / 4.0 GPA"
+      "detail": "4.0 GPA / 4.0 GPA",
+      "logo": "senecapolytechnic.ca"
     }
   ],
   "skills": [

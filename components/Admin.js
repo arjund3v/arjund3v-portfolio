@@ -160,7 +160,7 @@ export default function Admin({ authed: authedProp, initialItems, initialError }
       </div>
 
       {tab === "hero" ? (
-        <p className="note">This is the green terminal under your intro. Changes show on the site within a few seconds.</p>
+        <p className="note">These are the "label: value" facts shown under your intro (e.g. location: Toronto, ON). Changes show on the site within a few seconds.</p>
       ) : tab === "skills" ? (
         <p className="note">New skills are added at the end of the list.</p>
       ) : (
