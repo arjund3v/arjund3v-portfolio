@@ -159,5 +159,16 @@
       "demo": "",
       "featured": ""
     }
+  ],
+  "opensource": [
+    {
+      "project": "rusEFI",
+      "repo": "https://github.com/rusefi/rusefi",
+      "contribution": "Writing unit tests for the engine control firmware",
+      "link": "",
+      "status": "In progress",
+      "tech": "C++ · Testing",
+      "detail": ""
+    }
   ]
 }

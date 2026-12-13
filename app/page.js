@@ -1,5 +1,5 @@
 import { getContent } from "../lib/content";
-import { dateText, isCurrent } from "../lib/format";
+import { dateText, isCurrent, safeUrl, techChips } from "../lib/format";
 import { SITE, DEFAULT_HERO } from "../lib/site";
 import Projects from "../components/Projects";
 import HeroBg from "../components/HeroBg";
@@ -87,6 +87,7 @@ export default async function Home() {
           <a className="logo" href="#home">{SITE.name}</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          {c.opensource.length ? <a href="#opensource">Open source</a> : null}
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -143,6 +144,42 @@ export default async function Home() {
             <a href={SITE.github}>More on GitHub →</a>
           </p>
         </section>
+
+        {c.opensource.length ? (
+          <section id="opensource">
+            <h2>Open source</h2>
+            <div className="oss">
+              {c.opensource.map((o) => {
+                const st = (o.status || "").trim();
+                const cls = /merged/i.test(st) ? "merged" : /open/i.test(st) ? "open" : "wip";
+                const org = (o.repo || "").match(/github\.com\/([^/]+)/i)?.[1];
+                return (
+                  <div key={o.id} className="os">
+                    <Logo logo={org ? `https://github.com/${org}.png` : ""} name={o.project} />
+                    <div className="osb">
+                      <div className="osh">
+                        {safeUrl(o.repo) ? (
+                          <a className="osp" href={safeUrl(o.repo)} target="_blank" rel="noopener noreferrer">{o.project}</a>
+                        ) : (
+                          <span className="osp">{o.project}</span>
+                        )}
+                        {st ? <span className={"st " + cls}>{st}</span> : null}
+                      </div>
+                      <div className="osc">{o.contribution}</div>
+                      {o.detail ? <p>{o.detail}</p> : null}
+                      <div className="osf">
+                        {techChips(o.tech).map((t) => <span key={t}>{t}</span>)}
+                        {safeUrl(o.link) ? (
+                          <a href={safeUrl(o.link)} target="_blank" rel="noopener noreferrer">View PR ↗</a>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
 
         <section id="contact" className="contact">
           <h2>Contact</h2>

@@ -24,6 +24,8 @@ function summary(kind, it) {
       return { title: it.name, sub: "" };
     case "projects":
       return { title: (isFeatured(it) ? "★ " : "") + it.title, sub: it.tech };
+    case "opensource":
+      return { title: `${it.project}: ${it.contribution}`, sub: it.status || "" };
     default:
       return { title: it.file || "bash", sub: String(it.content || "").slice(0, 160) };
   }
